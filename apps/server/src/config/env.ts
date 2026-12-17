@@ -34,6 +34,7 @@ export type ServerEnv = {
   googleVertexLocation?: string;
   googleVertexProject?: string;
   googleVertexVideoLocation?: string;
+  imagineApiKey?: string;
   metasoApiBase?: string;
   metasoApiKey?: string;
   openAIApiBase?: string;
@@ -117,6 +118,8 @@ export function loadServerEnv(
   const replicateApiToken =
     overrides.replicateApiToken ??
     normalizeOptionalString(source.REPLICATE_API_TOKEN);
+  const imagineApiKey =
+    overrides.imagineApiKey ?? normalizeOptionalString(source.IMAGINE_API_KEY);
   const metasoApiKey =
     overrides.metasoApiKey ?? normalizeOptionalString(source.METASO_API_KEY);
   const metasoApiBase =
@@ -226,6 +229,7 @@ export function loadServerEnv(
     ...(googleVertexLocation ? { googleVertexLocation } : {}),
     ...(googleVertexVideoLocation ? { googleVertexVideoLocation } : {}),
     ...(replicateApiToken ? { replicateApiToken } : {}),
+    ...(imagineApiKey ? { imagineApiKey } : {}),
     ...(metasoApiKey ? { metasoApiKey } : {}),
     ...(metasoApiBase ? { metasoApiBase } : {}),
     ...(volcesApiKey ? { volcesApiKey } : {}),

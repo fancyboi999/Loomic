@@ -202,6 +202,7 @@ GOOGLE_API_KEY=your-google-api-key             # for Gemini + Imagen + Veo
 # REPLICATE_API_TOKEN=                          # 13+ image/video models
 # METASO_API_KEY=                               # MiniMax H3 video
 # METASO_API_BASE=https://metaso.cn/api/minimax/
+# IMAGINE_API_KEY=                              # ImagineArt 2.0 image + edit
 # GOOGLE_VERTEX_PROJECT=                        # Vertex AI (service account)
 # GOOGLE_VERTEX_LOCATION=global                 # global for image/LLM
 # GOOGLE_VERTEX_VIDEO_LOCATION=us-central1      # us-central1 for video
@@ -396,6 +397,7 @@ Loomic/
 | `REPLICATE_API_TOKEN` | Replicate API token (13+ models) |
 | `METASO_API_KEY` | Metaso API key (MiniMax H3 video) |
 | `METASO_API_BASE` | Optional Metaso H3 V2 base URL (default: `https://metaso.cn/api/minimax/`) |
+| `IMAGINE_API_KEY` | ImagineArt API key (ImagineArt 2.0 image generation and editing) |
 
 ### Google Vertex AI (optional)
 
@@ -441,6 +443,7 @@ Loomic/
 | Google (Vertex AI) | Gemini 3 Pro Image, Gemini 3.1 Flash Image, Gemini 2.5 Flash Image |
 | OpenAI | DALL-E 3, GPT Image 1.5 |
 | Replicate | Flux Kontext Pro/Max, SDXL, Recraft V3, Seedream, and more |
+| ImagineArt | ImagineArt 2.0, ImagineArt 2.0 Edit |
 
 ### Video Generation
 

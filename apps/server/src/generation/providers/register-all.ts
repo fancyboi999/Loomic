@@ -10,6 +10,7 @@ import { GoogleImageProvider } from "./google-image.js";
 import { GoogleVertexImageProvider } from "./google-vertex-image.js";
 import { GoogleVertexVideoProvider } from "./google-vertex-video.js";
 import { GoogleVideoProvider } from "./google-video.js";
+import { ImagineArtImageProvider } from "./imagineart-image.js";
 import { MetasoVideoProvider } from "./metaso-video.js";
 import { OpenAIImageProvider } from "./openai-image.js";
 import { registerImageProvider, registerVideoProvider } from "./registry.js";
@@ -69,6 +70,11 @@ export function registerAllProviders(env: ServerEnv): void {
     registerImageProvider(
       new OpenAIImageProvider(env.openAIApiKey, env.openAIApiBase),
     );
+  }
+
+  // ImagineArt — image only
+  if (env.imagineApiKey) {
+    registerImageProvider(new ImagineArtImageProvider(env.imagineApiKey));
   }
 
   // Volces — image only
