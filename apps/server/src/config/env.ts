@@ -49,6 +49,8 @@ export type ServerEnv = {
   version: string;
   volcesApiKey?: string;
   volcesBaseUrl?: string;
+  wanyouApiBase?: string;
+  wanyouApiKey?: string;
   lemonSqueezyApiKey?: string;
   lemonSqueezyStoreId?: string;
   lemonSqueezyWebhookSecret?: string;
@@ -125,6 +127,10 @@ export function loadServerEnv(
     overrides.volcesApiKey ?? normalizeOptionalString(source.VOLCES_API_KEY);
   const volcesBaseUrl =
     overrides.volcesBaseUrl ?? normalizeOptionalString(source.VOLCES_BASE_URL);
+  const wanyouApiKey =
+    overrides.wanyouApiKey ?? normalizeOptionalString(source.WANYOU_API_KEY);
+  const wanyouApiBase =
+    overrides.wanyouApiBase ?? normalizeOptionalString(source.WANYOU_API_BASE);
   const lemonSqueezyApiKey =
     overrides.lemonSqueezyApiKey ??
     normalizeOptionalString(source.LEMONSQUEEZY_API_KEY);
@@ -230,6 +236,8 @@ export function loadServerEnv(
     ...(metasoApiBase ? { metasoApiBase } : {}),
     ...(volcesApiKey ? { volcesApiKey } : {}),
     ...(volcesBaseUrl ? { volcesBaseUrl } : {}),
+    ...(wanyouApiKey ? { wanyouApiKey } : {}),
+    ...(wanyouApiBase ? { wanyouApiBase } : {}),
     ...(lemonSqueezyApiKey ? { lemonSqueezyApiKey } : {}),
     ...(lemonSqueezyStoreId ? { lemonSqueezyStoreId } : {}),
     ...(lemonSqueezyWebhookSecret ? { lemonSqueezyWebhookSecret } : {}),

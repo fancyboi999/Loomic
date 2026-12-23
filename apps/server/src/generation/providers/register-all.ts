@@ -16,6 +16,8 @@ import { registerImageProvider, registerVideoProvider } from "./registry.js";
 import { ReplicateImageProvider } from "./replicate-image.js";
 import { ReplicateVideoProvider } from "./replicate-video.js";
 import { VolcesImageProvider } from "./volces-image.js";
+import { WanYouImageProvider } from "./wanyou-image.js";
+import { WanYouVideoProvider } from "./wanyou-video.js";
 
 /**
  * Register all available generation providers based on the provided env config.
@@ -75,6 +77,16 @@ export function registerAllProviders(env: ServerEnv): void {
   if (env.volcesApiKey) {
     registerImageProvider(
       new VolcesImageProvider(env.volcesApiKey, env.volcesBaseUrl),
+    );
+  }
+
+  // WanYou (lxmone.xyz) — opt-in image + video gateway
+  if (env.wanyouApiKey) {
+    registerImageProvider(
+      new WanYouImageProvider(env.wanyouApiKey, env.wanyouApiBase),
+    );
+    registerVideoProvider(
+      new WanYouVideoProvider(env.wanyouApiKey, env.wanyouApiBase),
     );
   }
 }
